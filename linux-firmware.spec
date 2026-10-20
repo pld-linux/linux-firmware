@@ -5,7 +5,7 @@
 # - subpackages for various firmwares?
 # - (since 5.3) compress firmware: https://git.kernel.org/linus/82fd7a8142a10b8eb41313074b3859d82c0857dc
 %define		rel	1
-%define		ver	20260910
+%define		ver	20261019
 Summary:	Firmware files used by the Linux kernel
 Summary(pl.UTF-8):	Pliki firmware'u używane przez jądro Linuksa
 Name:		linux-firmware
@@ -18,7 +18,7 @@ Group:		Base/Kernel
 #Source0:	https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/%{name}-%{snap}.tar.gz
 # upstream tarball
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
-# Source0-md5:	a1521e0d28d800f851f56f7868006ecb
+# Source0-md5:	31b0c3f7e9abcb97d746b28b6329b0a9
 Patch0:		check-files.patch
 URL:		https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/
 BuildRequires:	parallel
@@ -685,6 +685,7 @@ end
 /lib/firmware/advansys
 /lib/firmware/aeonsemi
 /lib/firmware/agere_*_fw.bin
+/lib/firmware/aic
 %dir /lib/firmware/airoha
 /lib/firmware/airoha/EthMD32.DSP.bin
 /lib/firmware/airoha/EthMD32.dm.bin
@@ -763,6 +764,7 @@ end
 /lib/firmware/rcar_gen4_pcie.bin
 %dir /lib/firmware/rockchip
 /lib/firmware/rockchip/dptx.bin
+/lib/firmware/rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw
 /lib/firmware/rp2.fw
 /lib/firmware/rsi
 /lib/firmware/rsi_91x.fw
@@ -918,6 +920,7 @@ end
 /lib/firmware/mrvl/sd8801_uapsta.bin
 /lib/firmware/mrvl/sd8887_uapsta.bin
 /lib/firmware/mrvl/sd8897_uapsta.bin
+/lib/firmware/mrvl/sdiouartiw416_combo_v0.bin
 /lib/firmware/mrvl/sdsd8977_combo_v2.bin
 /lib/firmware/mrvl/sdsd8997_combo_v4.bin
 /lib/firmware/mrvl/usb8766_uapsta.bin
@@ -1123,6 +1126,7 @@ end
 /lib/firmware/rtw88/rtw8822c_fw.bin
 /lib/firmware/rtw88/rtw8822c_wow_fw.bin
 %dir /lib/firmware/rtw89
+/lib/firmware/rtw89/board_elm.bin
 /lib/firmware/rtw89/rtw8922d_fw.bin
 /lib/firmware/rtw89/rtw8922ds_fw.bin
 /lib/firmware/rtw89/rtw8851b_fw.bin
@@ -1142,6 +1146,8 @@ end
 /lib/firmware/rtw89/rtw8922a_fw-2.bin
 /lib/firmware/rtw89/rtw8922a_fw-3.bin
 /lib/firmware/rtw89/rtw8922a_fw-4.bin
+/lib/firmware/rtw89/rtw8922d_fw-1.bin
+/lib/firmware/rtw89/rtw8922ds_fw-1.bin
 
 %files ti
 %defattr(644,root,root,755)
@@ -1333,6 +1339,7 @@ end
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c103.ucode
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c106.ucode
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c107.ucode
+/lib/firmware/iwlwifi-bz-b0-wh-b0-c108.ucode
 /lib/firmware/iwlwifi-gl-c0-fm-c0-*.ucode
 /lib/firmware/iwlwifi-gl-c0-fm-c0.pnvm
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c103.ucode
@@ -1341,12 +1348,14 @@ end
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c101.ucode
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c102.ucode
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c106.ucode
+/lib/firmware/iwlwifi-sc-a0-fm-c0-c108.ucode
 /lib/firmware/iwlwifi-sc-a0-gf-a0-100.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c101.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c102.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c103.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c106.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c107.ucode
+/lib/firmware/iwlwifi-sc-a0-wh-b0-c108.ucode
 
 %files -n libertas-sd8686-firmware
 %defattr(644,root,root,755)
