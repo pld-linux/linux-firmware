@@ -5,7 +5,7 @@
 # - subpackages for various firmwares?
 # - (since 5.3) compress firmware: https://git.kernel.org/linus/82fd7a8142a10b8eb41313074b3859d82c0857dc
 %define		rel	1
-%define		ver	20261019
+%define		ver	20261124
 Summary:	Firmware files used by the Linux kernel
 Summary(pl.UTF-8):	Pliki firmware'u używane przez jądro Linuksa
 Name:		linux-firmware
@@ -18,7 +18,7 @@ Group:		Base/Kernel
 #Source0:	https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/%{name}-%{snap}.tar.gz
 # upstream tarball
 Source0:	https://www.kernel.org/pub/linux/kernel/firmware/%{name}-%{version}.tar.xz
-# Source0-md5:	31b0c3f7e9abcb97d746b28b6329b0a9
+# Source0-md5:	94e278a02de00a43dbd35e5c23fc802f
 Patch0:		check-files.patch
 URL:		https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/
 BuildRequires:	parallel
@@ -704,6 +704,7 @@ end
 /lib/firmware/atmel
 /lib/firmware/atusb
 /lib/firmware/av7110
+/lib/firmware/awinic
 /lib/firmware/bmi260-init-data.fw
 /lib/firmware/cadence
 /lib/firmware/cirrus
@@ -1110,6 +1111,7 @@ end
 /lib/firmware/realtek/rt1320/rt1320-patch-code-vab.bin
 /lib/firmware/realtek/rt1320/rt1320-patch-code-vc.bin
 /lib/firmware/realtek/rt1320/rt1321-patch-code-va.bin
+/lib/firmware/realtek/rt1320/rt1321-patch-code-va2.bin
 /lib/firmware/rtl_bt
 /lib/firmware/rtl_nic
 /lib/firmware/rtlwifi
@@ -1340,10 +1342,12 @@ end
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c106.ucode
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c107.ucode
 /lib/firmware/iwlwifi-bz-b0-wh-b0-c108.ucode
+/lib/firmware/iwlwifi-bz-b0-wh-b0-c109.ucode
 /lib/firmware/iwlwifi-gl-c0-fm-c0-*.ucode
 /lib/firmware/iwlwifi-gl-c0-fm-c0.pnvm
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c103.ucode
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c107.ucode
+/lib/firmware/iwlwifi-sc-a0-fm-c0-c109.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-101.ucode
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c101.ucode
 /lib/firmware/iwlwifi-sc-a0-fm-c0-c102.ucode
@@ -1356,6 +1360,10 @@ end
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c106.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c107.ucode
 /lib/firmware/iwlwifi-sc-a0-wh-b0-c108.ucode
+/lib/firmware/iwlwifi-sc-a0-wh-b0-c109.ucode
+/lib/firmware/iwlwifi-sc2-a0-wh-b0-c107.ucode
+/lib/firmware/iwlwifi-sc2-a0-wh-b0-c108.ucode
+/lib/firmware/iwlwifi-sc2-a0-wh-b0-c109.ucode
 
 %files -n libertas-sd8686-firmware
 %defattr(644,root,root,755)

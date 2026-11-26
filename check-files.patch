@@ -1,9 +1,9 @@
 --- linux-firmware-20250109/copy-firmware.sh.orig	2025-01-09 18:11:19.000000000 +0100
 +++ linux-firmware-20250109/copy-firmware.sh	2025-01-27 21:56:46.857597308 +0100
 @@ -92,6 +92,7 @@ fi
- 
+ # The optional quote in the patterns below covers paths that contain spaces
  # shellcheck disable=SC2162 # file/folder name can include escaped symbols
- grep -E '^(RawFile|File):' WHENCE | sed -E -e 's/^(RawFile|File): */\1 /;s/"//g' | while read k f; do
+ grep -E "^(RawFile|File): *\"?$prefix_re" WHENCE | sed -E -e 's/^(RawFile|File): */\1 /;s/"//g' | while read k f; do
 +    test -e "$f" || continue
      install -d "$destdir/$(dirname "$f")"
      $verbose "copying/compressing file $f$compext"
@@ -11,7 +11,7 @@
 @@ -116,6 +117,7 @@ fi
  
  # shellcheck disable=SC2162 # file/folder name can include escaped symbols
- grep -E '^Link:' WHENCE | sed -e 's/^Link: *//g;s/-> //g' | while read l t; do
+ grep -E "^Link: *\"?$prefix_re" WHENCE | sed -e 's/^Link: *//g;s/-> //g' | while read l t; do
 +    test -e "$(realpath -m "$(dirname "$l")/$t")" || continue
      directory="$destdir/$(dirname "$l")"
      install -d "$directory"
